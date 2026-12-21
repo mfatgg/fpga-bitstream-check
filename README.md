@@ -2,6 +2,8 @@
 
 Equivalence checks for **open FPGA flows at bitstream level**: recover the netlist from the final bitstream and prove it computes what synthesis produced. Every proof comes with negative controls, because an equivalence "proof" without them can be vacuous.
 
+![Flow: random designs go through yosys, nextpnr-ice40 and icepack; the netlist recovered from the final .bin is proved against the source with a miter and SAT; 400 of 400 designs proved, every planted mutant caught or proven equivalent](docs/bitstream-fuzz-flow.svg)
+
 | Folder | What |
 |---|---|
 | [`flowfuzz/`](flowfuzz/README.md) | Lattice iCE40 (yosys → nextpnr-ice40 → icepack): random-design fuzzing with output, LUT, routing and carry-bit mutants |

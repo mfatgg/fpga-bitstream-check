@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14">
+  <title>Flow: 400 random designs go through yosys, nextpnr-ice40 and icepack to a .bin; the netlist recovered from the .bin is proven equivalent to the source with a SAT miter. Result of the 2026-11-08 run: 400 of 400 proved, 400 of 400 output mutants caught, bitstream mutants 375 caught, 25 proven equivalent, 0 missed, 0 tool bugs</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="960" height="400" rx="12" fill="#ffffff"/>
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#0f172a">Check what you would actually flash, not the tool's internals</text>
+  <text x="24" y="56" fill="#475569">400 random designs through the open iCE40 flow, each proven against its own source</text>
+
+  <!-- row 1: the flow -->
+  <g font-size="13">
+    <rect x="24" y="84" width="140" height="56" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="94" y="108" text-anchor="middle" font-weight="700" fill="#0f172a">Random design</text>
+    <text x="94" y="126" text-anchor="middle" fill="#475569" font-size="12">8-bit logic, arithmetic</text>
+    <rect x="200" y="84" width="120" height="56" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="260" y="117" text-anchor="middle" font-weight="700" fill="#0f172a">yosys</text>
+    <rect x="356" y="84" width="150" height="56" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="431" y="117" text-anchor="middle" font-weight="700" fill="#0f172a">nextpnr-ice40</text>
+    <rect x="542" y="84" width="120" height="56" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="602" y="117" text-anchor="middle" font-weight="700" fill="#0f172a">icepack</text>
+    <rect x="698" y="84" width="238" height="56" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="817" y="108" text-anchor="middle" font-weight="700" fill="#0f172a">.bin</text>
+    <text x="817" y="126" text-anchor="middle" fill="#475569" font-size="12">the image you would flash</text>
+  </g>
+  <g stroke="#334155" stroke-width="2">
+    <line x1="164" y1="112" x2="198" y2="112" marker-end="url(#a)"/>
+    <line x1="320" y1="112" x2="354" y2="112" marker-end="url(#a)"/>
+    <line x1="506" y1="112" x2="540" y2="112" marker-end="url(#a)"/>
+    <line x1="662" y1="112" x2="696" y2="112" marker-end="url(#a)"/>
+    <line x1="817" y1="140" x2="817" y2="174" marker-end="url(#a)"/>
+    <line x1="698" y1="204" x2="602" y2="204" marker-end="url(#a)"/>
+    <path d="M94,140 L94,204 L326,204" fill="none" marker-end="url(#a)"/>
+    <line x1="464" y1="234" x2="464" y2="262" marker-end="url(#a)"/>
+  </g>
+  <text x="104" y="196" fill="#475569" font-size="12">source design</text>
+
+  <!-- row 2: recover and prove -->
+  <rect x="698" y="176" width="238" height="56" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="817" y="200" text-anchor="middle" font-weight="700" fill="#0f172a">Recovered netlist</text>
+  <text x="817" y="218" text-anchor="middle" fill="#475569" font-size="12">iceunpack + icebox_vlog</text>
+  <rect x="328" y="176" width="272" height="56" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="464" y="200" text-anchor="middle" font-weight="700" fill="#1d4ed8">Miter + SAT proof</text>
+  <text x="464" y="218" text-anchor="middle" fill="#475569" font-size="12">no counterexample = equal for all inputs</text>
+
+  <!-- row 3: results (run of 2026-11-08) -->
+  <text x="24" y="282" fill="#475569" font-size="12">Run of 2026-11-08, 400 non-trivial designs (1–137 LUTs, median 14):</text>
+  <g font-size="13">
+    <rect x="24" y="292" width="210" height="84" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="129" y="326" text-anchor="middle" font-size="22" font-weight="700" fill="#16a34a">400 / 400</text>
+    <text x="129" y="352" text-anchor="middle" fill="#0f172a">proved equivalent</text>
+    <rect x="250" y="292" width="210" height="84" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="355" y="326" text-anchor="middle" font-size="22" font-weight="700" fill="#16a34a">400 / 400</text>
+    <text x="355" y="352" text-anchor="middle" fill="#0f172a">output mutants caught</text>
+    <rect x="476" y="292" width="250" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="490" y="316" font-weight="700" fill="#0f172a">Bitstream mutants (one LUT inverted)</text>
+    <text x="490" y="338" fill="#0f172a">375 caught, 25 proven equivalent</text>
+    <text x="490" y="360" fill="#16a34a" font-weight="700">0 missed</text>
+    <rect x="742" y="292" width="194" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="839" y="326" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">0 tool bugs</text>
+    <text x="839" y="352" text-anchor="middle" fill="#475569">about 2.8 s per design</text>
+  </g>
+</svg>
